@@ -234,6 +234,41 @@
   /* FINALE PHOTO: replace the .slot in the .finale .photo-frame with your engagement photo,
      and edit the text below it once you have the exact date/details. */
 
+  /* ---------- Surprises ---------- */
+  .surprises{
+    padding:110px 0 30px; text-align:center;
+    background:linear-gradient(180deg, var(--cream-2), var(--cream));
+  }
+  .surprises .eyebrow{margin-bottom:14px;}
+  .surprises h2{font-size:clamp(2rem,5vw,3rem); margin:0 0 12px; color:var(--espresso);}
+  .surprises .intro{
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    color:var(--espresso-soft); font-size:1.15rem; line-height:1.5;
+    max-width:440px; margin:0 auto 46px;
+  }
+  .surprise{
+    display:block; text-decoration:none; color:inherit;
+    max-width:420px; margin:0 auto 26px;
+    background:var(--paper); border:1px solid var(--line);
+    box-shadow:var(--shadow); border-radius:2px;
+    padding:32px 28px 28px;
+    transform:rotate(-0.6deg);
+    transition:transform .4s ease, border-color .25s ease;
+  }
+  .surprise:hover{transform:rotate(0deg) translateY(-3px); border-color:var(--terracotta);}
+  .surprise-num{
+    display:block; font-family:'Cormorant Garamond',serif; font-style:italic;
+    color:var(--gold); font-size:1rem; margin-bottom:6px;
+  }
+  .surprise h3{font-size:1.7rem; margin:0 0 18px; color:var(--espresso);}
+  .surprise-cue{
+    display:inline-block;
+    font-family:'Jost',sans-serif; font-size:0.74rem; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--terracotta-dark);
+    border-bottom:1px solid var(--terracotta); padding-bottom:3px;
+  }
+
   /* ---------- Reveal-on-scroll ---------- */
   .reveal-el{opacity:0; transform:translateY(36px); transition:opacity 1s cubic-bezier(.16,.84,.44,1), transform 1s cubic-bezier(.16,.84,.44,1);}
   .reveal-el.in-view{opacity:1; transform:translateY(0);}
@@ -529,6 +564,22 @@
     <p class="signature">— to be continued, forever. <br><span style="font-size:0.8rem; opacity:0.7;">(date &amp; details to be added)</span></p>
   </section>
 
+  <!-- ============ SURPRISES ============ -->
+  <section class="surprises reveal-el">
+    <span class="eyebrow">One More Thing</span>
+    <h2>Surprises</h2>
+    <p class="intro">A few little things tucked away at the end.</p>
+
+    <!-- TO ADD ANOTHER SURPRISE: copy this card, bump the number, swap the
+         href and the title. -->
+    <a class="surprise" href="https://www.youtube.com/shorts/7UsUFVOSPG0"
+       target="_blank" rel="noopener noreferrer">
+      <span class="surprise-num">Surprise One</span>
+      <h3>Kitchen Nights</h3>
+      <span class="surprise-cue">Watch on YouTube &#8599;</span>
+    </a>
+  </section>
+
 </div>
 
 <footer>Made with love, by Akhil — for Lali</footer>
@@ -600,6 +651,7 @@
       });
     });
   });
+
 </script>
 
 </body>
