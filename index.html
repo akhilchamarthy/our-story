@@ -153,6 +153,10 @@
   .milestone .line::before, .milestone .line::after{
     content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--olive),transparent);
   }
+  /* When a milestone closes a chapter its bottom margin just stacks onto the
+     next chapter's top padding — drop it so the gap matches every other
+     chapter transition. */
+  .chapter > .milestone:last-child{margin-bottom:0;}
   .milestone .date{display:block; margin-top:6px; font-family:'Jost',sans-serif; font-style:normal; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--olive-dark); opacity:.75;}
 
   /* ---------- Photo frames ---------- */
@@ -166,6 +170,9 @@
     transform:rotate(var(--rot,-1.5deg));
     flex:1 1 220px; max-width:280px;
   }
+  /* Three across. <figure> carries a UA default margin of 1em 40px, so each frame
+     really eats width+80px — zero the horizontal part here (other rows keep it). */
+  .frames.three .photo-frame{flex:1 1 180px; max-width:220px; margin-left:0; margin-right:0;}
   .photo-frame:nth-child(2n){--rot:1.5deg;}
   .photo-frame:nth-child(3n){--rot:-0.6deg;}
   .photo-frame .slot{
@@ -300,6 +307,10 @@
       <span class="dates">New York City, 2024</span>
     </div>
     <p class="chapter-intro">What are the odds apartments were on the same block? Akhil's roommate happened to be one of Lali's best friends — one introduction, and something clicked.</p>
+    <div class="moment">
+      <div class="when">First meeting</div>
+      <div class="what">All in one day — at <b>Nitesh's apartment</b> before a desi party hosted by Anupya, where we also met <b>Sairam</b>. Then just the two of us: a pizza place in FiDi, and a <b>Zedd</b> concert.</div>
+    </div>
     <div class="frames">
       <figure class="photo-frame"><div class="slot"><img src="pictures/prologue.jpg" alt="where it all started"></div><figcaption>the street where it started</figcaption></figure>
     </div>
@@ -325,8 +336,8 @@
       <div class="what">The real <b>first date</b>: Spyscape, dinner at Chalong, Insomnia Cookies for dessert.</div>
     </div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Purple Tongue, 8/11</figcaption></figure>
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>first kiss, 8/18</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/first-kiss.jpg" alt="first kiss"></div><figcaption>first kiss, 8/18</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/first-date.jpg" alt="dinner at Chalong on the first date"></div><figcaption>first date, 8/22</figcaption></figure>
     </div>
   </section>
 
@@ -353,7 +364,11 @@
     <div class="moment"><div class="when">Sep 1</div><div class="what"><b>Bonniversary.</b></div></div>
     <div class="moment"><div class="when">Sep 4</div><div class="what"><b>Laundry Day.</b></div></div>
     <div class="moment"><div class="when">Sep 11</div><div class="what">Lululemon sample sale, wave-watching at the pier, dinner at Laser Wolf — and we <b>became exclusive</b>.</div></div>
-    <div class="moment"><div class="when">Sep 25</div><div class="what">Wandering Fort Greene, dinner at Sukhadia.</div></div>
+    <div class="moment"><div class="when">Sep 25</div><div class="what">Wandering Fort Greene, dinner at Sukh.</div></div>
+    <div class="frames">
+      <figure class="photo-frame"><div class="slot"><img src="pictures/us-open.jpg" alt="Us Open day"></div><figcaption>Us Open Day, 9/2</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/laser-wolf.jpg" alt="Laser Wolf date"></div><figcaption>Laser Wolf Date, 9/11</figcaption></figure>
+    </div>
     <div class="milestone">
       <span class="line">Started Dating 🥰</span>
       <span class="date">September 29, 2024</span>
@@ -375,8 +390,8 @@
     <div class="moment"><div class="when">Dec 10</div><div class="what">A Union Square wander, hot chocolate, dinner at 5 Spice, <i>Moana 2</i>.</div></div>
     <div class="moment"><div class="when">Dec 11</div><div class="what">A Christmas gift exchange, and we <b>made butter chicken</b> together.</div></div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Breakneck Ridge, 10/5</figcaption></figure>
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Brooklyn day, 10/11</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/breakneck.jpg" alt="Breakneck Ridge day trip"></div><figcaption>Breakneck Ridge, 10/5</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/pottery.jpg" alt="pottery wheel class"></div><figcaption>pottery date, 11/19</figcaption></figure>
     </div>
   </section>
 
@@ -410,6 +425,10 @@
       <span class="line">Lali says "I love you"</span>
       <span class="date">February 6, 2025</span>
     </div>
+    <div class="frames">
+      <figure class="photo-frame"><div class="slot"><img src="pictures/key-and-heels.jpg" alt="Key and Heels speakeasy"></div><figcaption>Key and Heels, 1/7</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/laser-tag.jpg" alt="laser tag at Area 53"></div><figcaption>Laser tag, 1/23</figcaption></figure>
+    </div>
   </section>
 
   <!-- ============ CH5: FIRST TRIP ============ -->
@@ -421,8 +440,8 @@
     </div>
     <p class="chapter-intro">Copenhagen, then Stockholm. Our first stamps together.</p>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Copenhagen</figcaption></figure>
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Stockholm</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/copenhagen.jpg" alt="Nyhavn, Copenhagen"></div><figcaption>Copenhagen</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/stockholm.jpg" alt="Stockholm"></div><figcaption>Stockholm</figcaption></figure>
     </div>
   </section>
 
@@ -453,8 +472,8 @@
     <div class="moment"><div class="when">Jul 17</div><div class="what">Lali's birthday: a coffee latte art class, kebab aur sharab.</div></div>
     <div class="moment"><div class="when">Jul 26</div><div class="what">The Ocky Way, drunken Bollywood, a bike ride to Malai Ice Cream.</div></div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Sip and Sew, 5/14</figcaption></figure>
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>birthdays</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/sip-and-sew.jpg" alt="Sip and Sew sewing class"></div><figcaption>Sip and Sew, 5/14</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/lali-birthday.jpg" alt="latte art class on Lali's birthday"></div><figcaption>Lali's birthday, 7/17</figcaption></figure>
     </div>
   </section>
 
@@ -484,10 +503,26 @@
     <div class="reveal">Tonchin — May 14th, 2025.</div>
   </div>
 
-  <!-- ============ CH7: TELLING OUR PEOPLE ============ -->
-  <section class="chapter reveal-el" data-chapter="Telling Our People" id="ch-7">
+  <!-- ============ CH7: SECOND TRIP ============ -->
+  <section class="chapter reveal-el" data-chapter="Second Trip" id="ch-7">
     <div class="chapter-head">
       <span class="chapter-num">Chapter Seven</span>
+      <h2>Second Trip ✈️</h2>
+      <span class="dates">June 1 — 19, 2025</span>
+    </div>
+    <p class="chapter-intro">Thailand, with friends.</p>
+    <!-- Three open slots — swap each .slot for an <img> and edit the caption. -->
+    <div class="frames three">
+      <figure class="photo-frame"><div class="slot"><img src="pictures/thailand-1.jpg" alt="Phi Phi"></div><figcaption>Phi Phi</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/thailand-2.jpg" alt="Bangkok at night"></div><figcaption>Bangkok</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/thailand-3.jpg" alt="the Ha Giang Loop"></div><figcaption>Ha Giang Loop</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ CH8: TELLING OUR PEOPLE ============ -->
+  <section class="chapter reveal-el" data-chapter="Telling Our People" id="ch-8">
+    <div class="chapter-head">
+      <span class="chapter-num">Chapter Eight</span>
       <h2>Telling Our People</h2>
       <span class="dates">August — September 2025</span>
     </div>
@@ -504,10 +539,10 @@
     <div class="moment"><div class="when">Sep 29</div><div class="what"><b>Anniversary date</b> — building Lego together, xi'xa yuumm.</div></div>
   </section>
 
-  <!-- ============ CH8: ADVENTURES CONTINUE ============ -->
-  <section class="chapter reveal-el" data-chapter="Adventures Continue" id="ch-8">
+  <!-- ============ CH9: ADVENTURES CONTINUE ============ -->
+  <section class="chapter reveal-el" data-chapter="Adventures Continue" id="ch-9">
     <div class="chapter-head">
-      <span class="chapter-num">Chapter Eight</span>
+      <span class="chapter-num">Chapter Nine</span>
       <h2>Adventures Continue</h2>
       <span class="dates">October 2025 — February 2026</span>
     </div>
@@ -520,10 +555,10 @@
     </div>
   </section>
 
-  <!-- ============ CH9: MEETING THE FAMILIES ============ -->
-  <section class="chapter reveal-el" data-chapter="Meeting the Families" id="ch-9">
+  <!-- ============ CH10: MEETING THE FAMILIES ============ -->
+  <section class="chapter reveal-el" data-chapter="Meeting the Families" id="ch-10">
     <div class="chapter-head">
-      <span class="chapter-num">Chapter Nine</span>
+      <span class="chapter-num">Chapter Ten</span>
       <h2>Meeting the Families</h2>
       <span class="dates">November 2025</span>
     </div>
@@ -532,10 +567,10 @@
     <div class="milestone"><span class="line">A family hike, together</span><span class="date">November 17, 2025</span></div>
   </section>
 
-  <!-- ============ CH10: THE RING ============ -->
-  <section class="chapter reveal-el" data-chapter="The Ring" id="ch-10">
+  <!-- ============ CH11: THE RING ============ -->
+  <section class="chapter reveal-el" data-chapter="The Ring" id="ch-11">
     <div class="chapter-head">
-      <span class="chapter-num">Chapter Ten</span>
+      <span class="chapter-num">Chapter Eleven</span>
       <h2>The Ring</h2>
       <span class="dates">December 2025 — April 2026</span>
     </div>
