@@ -251,8 +251,11 @@
 
   /* ---------- Finale ---------- */
   .finale{
-    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:120px 24px 100px;
+    /* Sized by its content. This was min-height:100vh, which worked while a
+       photo filled it; with only the closing lines left it opened a
+       screen-high empty gap above them. */
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:170px 24px 90px;
     background:linear-gradient(180deg, var(--cream), var(--cream-2));
     position:relative;
   }
