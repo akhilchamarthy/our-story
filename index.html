@@ -173,6 +173,10 @@
   /* Three across. <figure> carries a UA default margin of 1em 40px, so each frame
      really eats width+80px — zero the horizontal part here (other rows keep it). */
   .frames.three .photo-frame{flex:1 1 180px; max-width:220px; margin-left:0; margin-right:0;}
+  /* Landscape group shots: a 4/5 portrait crop would cut off whoever is at the
+     edges, so .wide gives the slot the photo's own shape and more room. */
+  .photo-frame.wide{max-width:430px;}
+  .photo-frame.wide .slot{aspect-ratio:4/3;}
   .photo-frame:nth-child(2n){--rot:1.5deg;}
   .photo-frame:nth-child(3n){--rot:-0.6deg;}
   .photo-frame .slot{
@@ -224,6 +228,27 @@
   }
   .trivia .reveal.show{opacity:1; max-height:200px; margin-top:16px;}
 
+  /* Quiz sets at the foot of the page; each gates one surprise. */
+  .qset{max-width:560px; margin:0 auto 74px;}
+  .set-label{
+    display:block; font-family:'Cormorant Garamond',serif; font-style:italic;
+    color:var(--gold); font-size:1.2rem; letter-spacing:0.03em; margin-bottom:20px;
+  }
+  .surprises .trivia{margin:0 0 16px; text-align:left;}
+  .lock{
+    margin-top:26px; padding:26px 22px; border:1px dashed var(--line); border-radius:2px;
+    font-family:'Jost',sans-serif; font-size:0.76rem; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase; color:var(--espresso-soft); opacity:.7;
+  }
+  .lock .count{color:var(--terracotta-dark);}
+  .qset .surprise{margin:26px auto 0; animation:unlock .6s ease both;}
+  .surprise.pending{cursor:default;}
+  .surprise.pending:hover{border-color:var(--line);}
+  @keyframes unlock{
+    from{opacity:0; transform:translateY(12px) rotate(-0.6deg);}
+    to{opacity:1; transform:translateY(0) rotate(-0.6deg);}
+  }
+
   /* ---------- Finale ---------- */
   .finale{
     min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -237,8 +262,8 @@
   .finale .photo-frame{max-width:340px; margin:0 auto 46px;}
   .finale .photo-frame .slot{aspect-ratio:1/1;}
   .finale .signature{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; color:var(--terracotta-dark);}
-  /* FINALE PHOTO: replace the .slot in the .finale .photo-frame with your engagement photo,
-     and edit the text below it once you have the exact date/details. */
+  /* The finale is deliberately photo-free — the .photo-frame rules above are kept
+     in case you ever want to drop the engagement photo in. */
 
   /* ---------- Surprises ---------- */
   .surprises{
@@ -312,7 +337,7 @@
       <div class="what">All in one day — at <b>Nitesh's apartment</b> before a desi party hosted by Anupya, where we also met <b>Sairam</b>. Then just the two of us: a pizza place in FiDi, and a <b>Zedd</b> concert.</div>
     </div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><img src="pictures/prologue.jpg" alt="where it all started"></div><figcaption>the street where it started</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/prologue.jpg" alt="where it all started"></div><figcaption>the day where it all started</figcaption></figure>
     </div>
   </section>
 
@@ -341,16 +366,6 @@
     </div>
   </section>
 
-  <!-- Trivia 1: first kiss -->
-  <div class="trivia reveal-el" data-answer="0">
-    <span class="eyebrow">Test your memory</span>
-    <h3>Where did we have our first kiss?</h3>
-    <div class="opts">
-      <button>Rise Bar</button>
-      <button>Purple Tongue</button>
-      <button>Spyscape</button>
-      <button>West Side Highway</button>
-    </div>
     <div class="reveal">Rise Bar — August 18th, 2024. 🥂</div>
   </div>
 
@@ -395,16 +410,6 @@
     </div>
   </section>
 
-  <!-- Trivia 2: Breakneck hike -->
-  <div class="trivia reveal-el" data-answer="1">
-    <span class="eyebrow">Test your memory</span>
-    <h3>What hike did we do on our Breakneck Ridge day trip?</h3>
-    <div class="opts">
-      <button>Bear Mountain</button>
-      <button>Anthony's Nose</button>
-      <button>Storm King</button>
-      <button>Mohonk</button>
-    </div>
     <div class="reveal">Anthony's Nose — October 5th, 2024.</div>
   </div>
 
@@ -445,16 +450,6 @@
     </div>
   </section>
 
-  <!-- Trivia 3: first trip -->
-  <div class="trivia reveal-el" data-answer="0">
-    <span class="eyebrow">Test your memory</span>
-    <h3>Where was our first trip together?</h3>
-    <div class="opts">
-      <button>Copenhagen &amp; Stockholm</button>
-      <button>Guatemala</button>
-      <button>Stowe, Vermont</button>
-      <button>Paris</button>
-    </div>
     <div class="reveal">Copenhagen &amp; Stockholm — February 2025.</div>
   </div>
 
@@ -477,29 +472,9 @@
     </div>
   </section>
 
-  <!-- Trivia 4: bday dinner -->
-  <div class="trivia reveal-el" data-answer="2">
-    <span class="eyebrow">Test your memory</span>
-    <h3>Where did we go for Akhil's birthday dinner?</h3>
-    <div class="opts">
-      <button>Tonchin</button>
-      <button>Ivan Ramen</button>
-      <button>Sushi Blossom</button>
-      <button>Uluh</button>
-    </div>
     <div class="reveal">Sushi Blossom — June 21st, 2025.</div>
   </div>
 
-  <!-- Trivia 5: sip and sew dinner -->
-  <div class="trivia reveal-el" data-answer="1">
-    <span class="eyebrow">Test your memory</span>
-    <h3>On our Sip and Sew date, where did we have dinner?</h3>
-    <div class="opts">
-      <button>Ivan Ramen</button>
-      <button>Tonchin</button>
-      <button>Sushi Blossom</button>
-      <button>NR Upper East Side</button>
-    </div>
     <div class="reveal">Tonchin — May 14th, 2025.</div>
   </div>
 
@@ -550,8 +525,8 @@
     <div class="moment"><div class="when">Nov 6</div><div class="what">Picnic shopping at Trader Joe's, beer tasting at Talea, dinner at Jeju Noodle Bar.</div></div>
     <div class="moment"><div class="when">Feb 12–16</div><div class="what">Our <b>second trip abroad</b> — Guatemala.</div></div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Stowe, Vermont</figcaption></figure>
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.5-2.5h5L16 6"/></svg></div><figcaption>Guatemala</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/stowe.jpg" alt="on a summit in Stowe, Vermont"></div><figcaption>Stowe, Vermont</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/guatemala.jpg" alt="a tuk-tuk mirror selfie in Guatemala"></div><figcaption>Guatemala</figcaption></figure>
     </div>
   </section>
 
@@ -562,9 +537,15 @@
       <h2>Meeting the Families</h2>
       <span class="dates">November 2025</span>
     </div>
-    <div class="milestone"><span class="line">Lali meets Akhil's family</span><span class="date">November 15, 2025</span></div>
-    <div class="milestone"><span class="line">Akhil meets Lali's family</span><span class="date">November 16, 2025</span></div>
-    <div class="milestone"><span class="line">A family hike, together</span><span class="date">November 17, 2025</span></div>
+    <div class="milestone"><span class="line">Lali meets Akhil's family</span><span class="date">November 14, 2025</span></div>
+    <div class="frames">
+      <figure class="photo-frame wide"><div class="slot"><img src="pictures/akhils-family.jpg" alt="playing Catan with Akhil's family"></div><figcaption>Lali meets Akhil's family, 11/14</figcaption></figure>
+    </div>
+    <div class="milestone"><span class="line">Akhil meets Lali's family</span><span class="date">November 15, 2025</span></div>
+    <div class="frames">
+      <figure class="photo-frame"><div class="slot"><img src="pictures/lalis-family.jpg" alt="with Lali's family at home"></div><figcaption>Akhil meets Lali's family, 11/15</figcaption></figure>
+    </div>
+    <div class="milestone"><span class="line">A family hike, together</span><span class="date">November 16, 2025</span></div>
   </section>
 
   <!-- ============ CH11: THE RING ============ -->
@@ -579,7 +560,7 @@
     <div class="moment"><div class="when">Mar 26</div><div class="what">Cocktail tasting at Ophelia rooftop, dinner at Veerays.</div></div>
     <div class="moment"><div class="when">Apr 25</div><div class="what">Ring shopping at VRAI, and starting to plan.</div></div>
     <div class="frames">
-      <figure class="photo-frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.9 2.6 5 6.3 5c2 0 3.4 1.1 4.2 2.4C11.3 6.1 12.7 5 14.7 5 18.4 5 20.3 8.9 18.5 12.5 16 16.65 12 21 12 21z"/></svg></div><figcaption>ring shopping, 4/25</figcaption></figure>
+      <figure class="photo-frame"><div class="slot"><img src="pictures/ring-shopping.jpg" alt="trying on a marquise solitaire"></div><figcaption>ring shopping, 4/25</figcaption></figure>
     </div>
   </section>
 
@@ -587,31 +568,135 @@
   <section class="finale reveal-el">
     <span class="eyebrow">Final Chapter</span>
     <h2>And Then...</h2>
-    <figure class="photo-frame">
-      <div class="slot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.9 2.6 5 6.3 5c2 0 3.4 1.1 4.2 2.4C11.3 6.1 12.7 5 14.7 5 18.4 5 20.3 8.9 18.5 12.5 16 16.65 12 21 12 21z"/></svg>
-      </div>
-      <figcaption>[ your photo goes here ]</figcaption>
-      <!-- FINALE PHOTO: replace the .slot div above with your engagement photo -->
-    </figure>
-    <p>Akhil asked. <br>Lali said yes.</p>
-    <p class="signature">— to be continued, forever. <br><span style="font-size:0.8rem; opacity:0.7;">(date &amp; details to be added)</span></p>
+    <p>Akhil is going to ask. <br>Will Lali say yes?</p>
+    <p class="signature">— let's find out.</p>
   </section>
 
   <!-- ============ SURPRISES ============ -->
-  <section class="surprises reveal-el">
-    <span class="eyebrow">One More Thing</span>
-    <h2>Surprises</h2>
-    <p class="intro">A few little things tucked away at the end.</p>
+  <!-- Each set's surprise (its number, title and YouTube URL) is base64-encoded
+       in the data-s attribute of its .lock, so the answers aren't sitting in
+       plain sight. To set one, run in a terminal:
+         python3 -c "import json,base64;print(base64.b64encode(json.dumps({'n':'Surprise Two','t':'Title Here','u':'https://youtu.be/...'},separators=(',',':')).encode()).decode())"
+       and paste the result as that lock's data-s value. A set whose URL is
+       still empty unlocks to a 'coming soon' card instead of a broken link. -->
+  <section class="surprises" id="surprises">
+    <div class="reveal-el">
+      <span class="eyebrow">One More Thing</span>
+      <h2>Surprises</h2>
+      <p class="intro">Three surprises, each one locked. Get all three questions
+        in a set right and it opens. Wrong guesses don't count against you.</p>
+    </div>
 
-    <!-- TO ADD ANOTHER SURPRISE: copy this card, bump the number, swap the
-         href and the title. -->
-    <a class="surprise" href="https://www.youtube.com/shorts/7UsUFVOSPG0"
-       target="_blank" rel="noopener noreferrer">
-      <span class="surprise-num">Surprise One</span>
-      <h3>Kitchen Nights</h3>
-      <span class="surprise-cue">Watch on YouTube &#8599;</span>
-    </a>
+    <div class="qset reveal-el">
+      <span class="set-label">Set One</span>
+    <div class="trivia" data-answer="0">
+      <h3>Where did we have our first kiss?</h3>
+      <div class="opts">
+        <button>Rise Bar</button>
+        <button>Purple Tongue</button>
+        <button>Spyscape</button>
+        <button>West Side Highway</button>
+      </div>
+      <div class="reveal">Rise Bar — August 18th, 2024. 🥂</div>
+    </div>
+    <div class="trivia" data-answer="1">
+      <h3>Where did we have dinner the night we became exclusive?</h3>
+      <div class="opts">
+        <button>Adda</button>
+        <button>Laser Wolf</button>
+        <button>Sukh</button>
+        <button>Kru</button>
+      </div>
+      <div class="reveal">Laser Wolf — September 11th, 2024.</div>
+    </div>
+    <div class="trivia" data-answer="2">
+      <h3>What day did we officially start dating?</h3>
+      <div class="opts">
+        <button>September 1, 2024</button>
+        <button>September 11, 2024</button>
+        <button>September 29, 2024</button>
+        <button>October 2, 2024</button>
+      </div>
+      <div class="reveal">September 29th, 2024. 🥰</div>
+    </div>
+      <div class="lock" data-s="eyJuIjoiU3VycHJpc2UgT25lIiwidCI6IktpdGNoZW4gTmlnaHRzIiwidSI6Imh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3Nob3J0cy83VXNVRlZPU1BHMCJ9">
+        <span class="lock-text">Locked — <b class="count">0</b> of 3</span>
+      </div>
+    </div>
+
+    <div class="qset reveal-el">
+      <span class="set-label">Set Two</span>
+    <div class="trivia" data-answer="1">
+      <h3>What hike did we do on our Breakneck Ridge day trip?</h3>
+      <div class="opts">
+        <button>Bear Mountain</button>
+        <button>Anthony's Nose</button>
+        <button>Storm King</button>
+        <button>Mohonk</button>
+      </div>
+      <div class="reveal">Anthony's Nose — October 5th, 2024.</div>
+    </div>
+    <div class="trivia" data-answer="2">
+      <h3>Which movie did we smuggle Der Krung Thai food into?</h3>
+      <div class="opts">
+        <button>Moana 2</button>
+        <button>The Wild Robot</button>
+        <button>Wicked</button>
+        <button>Parugu</button>
+      </div>
+      <div class="reveal">Wicked — November 21st, 2024, then the bus home in the rain.</div>
+    </div>
+    <div class="trivia" data-answer="0">
+      <h3>Where was our first trip together?</h3>
+      <div class="opts">
+        <button>Copenhagen &amp; Stockholm</button>
+        <button>Guatemala</button>
+        <button>Stowe, Vermont</button>
+        <button>Paris</button>
+      </div>
+      <div class="reveal">Copenhagen &amp; Stockholm — February 2025.</div>
+    </div>
+      <div class="lock" data-s="eyJuIjoiU3VycHJpc2UgVHdvIiwidCI6IlN0b3J5dGVsbGluZyIsInUiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PUpTZVN3RDNWaTBJIn0=">
+        <span class="lock-text">Locked — <b class="count">0</b> of 3</span>
+      </div>
+    </div>
+
+    <div class="qset reveal-el">
+      <span class="set-label">Set Three</span>
+    <div class="trivia" data-answer="2">
+      <h3>Where did we go for Akhil's birthday dinner?</h3>
+      <div class="opts">
+        <button>Tonchin</button>
+        <button>Ivan Ramen</button>
+        <button>Sushi Blossom</button>
+        <button>Uluh</button>
+      </div>
+      <div class="reveal">Sushi Blossom — June 21st, 2025.</div>
+    </div>
+    <div class="trivia" data-answer="1">
+      <h3>On our Sip and Sew date, where did we have dinner?</h3>
+      <div class="opts">
+        <button>Ivan Ramen</button>
+        <button>Tonchin</button>
+        <button>Sushi Blossom</button>
+        <button>NR Upper East Side</button>
+      </div>
+      <div class="reveal">Tonchin — May 14th, 2025.</div>
+    </div>
+    <div class="trivia" data-answer="0">
+      <h3>What did we build together on our first anniversary?</h3>
+      <div class="opts">
+        <button>a Lego set</button>
+        <button>a gingerbread house</button>
+        <button>a jigsaw puzzle</button>
+        <button>IKEA furniture</button>
+      </div>
+      <div class="reveal">Lego — September 29th, 2025.</div>
+    </div>
+      <div class="lock" data-s="eyJuIjoiU3VycHJpc2UgVGhyZWUiLCJ0IjoiIiwidSI6IiJ9">
+        <span class="lock-text">Locked — <b class="count">0</b> of 3</span>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -652,17 +737,52 @@
 
 
 
-  // Trivia interactions
-  document.querySelectorAll('.trivia').forEach(card=>{
-    const correctIdx = parseInt(card.dataset.answer, 10);
-    const buttons = card.querySelectorAll('.opts button');
-    const reveal = card.querySelector('.reveal');
-    buttons.forEach((btn, i)=>{
-      btn.addEventListener('click', ()=>{
-        buttons.forEach(b=>b.disabled = true);
-        buttons[correctIdx].classList.add('correct');
-        if(i !== correctIdx) btn.classList.add('incorrect');
-        reveal.classList.add('show');
+  // Trivia sets. Answer all three in a set and its surprise unlocks.
+  // A wrong guess only rules that option out, so she can keep trying.
+  document.querySelectorAll('.qset').forEach(set=>{
+    const cards = set.querySelectorAll('.trivia');
+    const lock  = set.querySelector('.lock');
+    const count = lock.querySelector('.count');
+    const solved = new Set();
+
+    function open(){
+      let d;
+      try{ d = JSON.parse(atob(lock.dataset.s)); }
+      catch(err){ return; }                      // leave the lock in place
+      const live = d.u && /^https?:\/\//.test(d.u);
+      const el = document.createElement(live ? 'a' : 'div');
+      el.className = 'surprise' + (live ? '' : ' pending');
+      if(live){ el.href = d.u; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      const num = document.createElement('span');
+      num.className = 'surprise-num'; num.textContent = d.n;
+      const h = document.createElement('h3');
+      h.textContent = live ? d.t : 'Coming soon';
+      const cue = document.createElement('span');
+      cue.className = 'surprise-cue';
+      cue.textContent = live ? 'Watch on YouTube \u2197' : 'Akhil is still working on this one';
+      el.append(num, h, cue);
+      lock.replaceWith(el);
+    }
+
+    cards.forEach((card, idx)=>{
+      const correctIdx = parseInt(card.dataset.answer, 10);
+      const buttons = card.querySelectorAll('.opts button');
+      const reveal  = card.querySelector('.reveal');
+      buttons.forEach((btn, i)=>{
+        btn.addEventListener('click', ()=>{
+          if(solved.has(idx)) return;
+          if(i === correctIdx){
+            solved.add(idx);
+            btn.classList.add('correct');
+            buttons.forEach(b=> b.disabled = true);
+            reveal.classList.add('show');
+            count.textContent = solved.size;
+            if(solved.size === cards.length) open();
+          } else {
+            btn.classList.add('incorrect');
+            btn.disabled = true;
+          }
+        });
       });
     });
   });
