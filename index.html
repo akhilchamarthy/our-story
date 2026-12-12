@@ -249,6 +249,11 @@
     to{opacity:1; transform:translateY(0) rotate(-0.6deg);}
   }
 
+  /* A thank-you note that appears with Surprise Three's card. Opacity-only
+     fade, so it keeps the frame's own rotation. */
+  .qset .afternote{margin:30px auto 0; animation:notefade .6s ease both;}
+  @keyframes notefade{from{opacity:0;} to{opacity:1;}}
+
   /* ---------- Finale ---------- */
   .finale{
     /* Sized by its content. This was min-height:100vh, which worked while a
@@ -689,6 +694,10 @@
       <div class="lock" data-s="eyJuIjoiU3VycHJpc2UgVGhyZWUiLCJ0IjoiVGhlIENvdW50ZG93biIsInUiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS9zaG9ydHMveWxzdXBDdWRMcDAifQ==">
         <span class="lock-text">Locked — <b class="count">0</b> of 3</span>
       </div>
+      <figure class="photo-frame wide afternote" hidden>
+        <div class="slot"><img src="pictures/planning-crew.jpg" alt="planning the trip over Zoom with friends"></div>
+        <figcaption>shout out to my human agents for all their help &lt;3</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -755,6 +764,8 @@
       cue.textContent = live ? 'Watch on YouTube \u2197' : 'Akhil is still working on this one';
       el.append(num, h, cue);
       lock.replaceWith(el);
+      const note = set.querySelector('.afternote');
+      if(note) note.hidden = false;
     }
 
     cards.forEach((card, idx)=>{
